@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Value Deep Search</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#06292e">
+<meta name="apple-mobile-web-app-title" content="Value Deep Search">
+<link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="icon-180.png">
+<script>
+// 바탕화면 아이콘으로 열면(주소 끝 ?go) 곧바로 대시보드로 간다
+const TO='https://claude.ai/artifact/2N5nAeBynrf78Nc15tgvt2',AN=/Android/i.test(navigator.userAgent);
+let skip=false;try{skip=Date.now()-(+sessionStorage.getItem('t')||0)<3000}catch{}
+const GO=location.search==='?go'&&!skip;
+if(GO){try{sessionStorage.setItem('t',Date.now())}catch{}location.replace(TO)}
+// 갤럭시(안드로이드)에서는 앱처럼 설치된다. 아이폰은 사파리의 로그인을 그대로 쓰도록 즐겨찾기로 둔다
+if(AN){const l=document.createElement('link');l.rel='manifest';l.href='manifest.webmanifest';document.head.append(l)}
+</script>
+<style>
+*{box-sizing:border-box}html{color-scheme:dark}
+body{margin:0;min-height:100vh;min-height:100dvh;background:#06292e;color:#fff;font:17px/1.55 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 24px calc(32px + env(safe-area-inset-bottom));text-align:center;word-break:keep-all}
+svg.v{width:112px;height:auto}h1{font-size:27px;line-height:1.2;letter-spacing:-.01em;margin:22px 0 0}
+main{width:100%;max-width:340px}main[hidden]{display:none}
+.b{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;border:0;border-radius:14px;font:inherit;font-weight:700;text-decoration:none;cursor:pointer;margin-top:12px}
+.p{background:#ff5a3c;color:#1b0500;margin-top:34px}.q{background:#0f3d44;color:#fff}
+.b:focus-visible{outline:3px solid #a9eaec;outline-offset:3px}
+ol{list-style:none;margin:30px 0 0;padding:0;text-align:start;counter-reset:n}li{counter-increment:n;padding:12px 0 12px 38px;position:relative;border-top:1px solid #1c4a50}li::before{content:counter(n);position:absolute;left:4px;top:12px;font-weight:700;color:#a9eaec}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<svg class="v" viewBox="4 8 88 80" role="img" aria-label="Value Deep Search 로고"><g fill="#fff"><path d="M4 8H26L34.38 30.67H13.63Z"/><path d="M92 8H70L61.62 30.67H82.37Z"/><path d="M16.18 36.67H36.6L44.98 59.33H25.82Z"/><path d="M79.82 36.67H59.4L51.02 59.33H70.18Z"/></g><path fill="#ff5a3c" d="M28.37 65.33H67.63L58 88H38Z"/></svg>
+<main id="m" hidden>
+<h1>Value Deep Search</h1>
+<button class="b p" id="add" type="button" hidden>바탕화면에 추가</button>
+<a class="b p" id="chr" hidden>크롬으로 열기</a>
+<ol id="how" hidden></ol>
+<a class="b q" id="open">대시보드 열기</a>
+</main>
+<script>
+{const $=i=>document.getElementById(i),ua=navigator.userAgent,IP=/iPhone|iPad|iPod/.test(ua)||/Macintosh/.test(ua)&&navigator.maxTouchPoints>1,INAPP=/KAKAOTALK|NAVER\(|Line\/|FBAN|FBAV|Instagram|; wv\)/i.test(ua),how=a=>{$('how').innerHTML=a.map(t=>`<li>${t}</li>`).join('');$('how').hidden=false};
+$('open').href=TO;
+if(!GO)$('m').hidden=false;else setTimeout(()=>{$('m').hidden=false},4000);
+// 이 주소를 저장하면 다음부터 바로 대시보드로 가도록 끝에 ?go 를 붙여 둔다
+if(!INAPP)try{history.replaceState(null,'','?go')}catch{}
+let ev=null;
+if(AN&&INAPP){$('chr').hidden=false;$('chr').href='intent://'+location.host+location.pathname+'#Intent;scheme=https;package=com.android.chrome;end'}
+else if(AN){const menu=()=>{if(!ev)how(['크롬 오른쪽 위 <b>⋮</b> 누르기','<b>홈 화면에 추가</b> 누르기'])},t=setTimeout(menu,2500);
+  addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;clearTimeout(t);$('how').hidden=true;$('add').hidden=false});
+  $('add').addEventListener('click',async()=>{if(!ev)return;ev.prompt();const r=await ev.userChoice;ev=null;$('add').hidden=true;if(r.outcome!=='accepted')menu()});
+  addEventListener('appinstalled',()=>{$('add').hidden=true;$('how').hidden=true;$('m').querySelector('h1').textContent='바탕화면에 추가했어요'})}
+else if(IP)how(INAPP?['이 주소를 <b>사파리</b>로 열기','<b>공유</b> → <b>홈 화면에 추가</b>','<b>웹 앱으로 열기</b>가 보이면 끄기']:['아래쪽 <b>공유</b> 단추 누르기','<b>홈 화면에 추가</b> 누르기','<b>웹 앱으로 열기</b>가 보이면 끄기']);}
+</script>
+</body>
+</html>
